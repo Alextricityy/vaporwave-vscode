@@ -1,0 +1,13 @@
+{
+	"nameShort": "Code",
+	"commit": "e7d7e9a9348e6a8cc8c03f877d39cb72e5dfb1ff",
+	"serverLicense": ["*", "* Inline arrays as VS Code writes them", "*"],
+	"checksums": {
+		"vs/base/parts/sandbox/electron-browser/preload.js": "w3k/H6g79sJOIFcT1rU5QQ",
+		"vs/workbench/workbench.desktop.main.js": "2m6Jf/JE79pb+83/Fdlu/g",
+		"vs/workbench/workbench.desktop.main.css": "smXIbqNWAa5DAVdWSmPDng",
+		"vs/workbench/services/extensions/node/extensionHostProcess.js": "arjBhpbpzvraExNbBnMmAQ",
+		"vs/code/electron-browser/workbench/workbench.html": "oUELX9mVAjhdP0ND63vLsA",
+		"vs/code/electron-browser/workbench/workbench.js": "ndSiroBCEa0FycJ5pViKIg"
+	}
+}

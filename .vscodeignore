@@ -1,0 +1,13 @@
+.git/**
+.github/**
+.claude/**
+.vscode/**
+scripts/**
+test/**
+images/**
+!images/icon.png
+install-local.js
+CLAUDE.md
+*.vsix
+.gitignore
+.gitattributes

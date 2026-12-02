@@ -1,0 +1,103 @@
+{
+    "name": "vaporwave-vscode",
+    "displayName": "Vaporwave '95",
+    "description": "A dusky Vaporwave colour theme, dark and light, with an optional neon glow. ＶＡＰＯＲＷＡＶＥドリーム",
+    "version": "1.0.0",
+    "publisher": "AlexSell",
+    "author": "Alex",
+    "license": "MIT",
+    "icon": "images/icon.png",
+    "galleryBanner": {
+        "color": "#241a36",
+        "theme": "dark"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Alextricityy/vaporwave-vscode.git"
+    },
+    "homepage": "https://github.com/Alextricityy/vaporwave-vscode#readme",
+    "bugs": {
+        "url": "https://github.com/Alextricityy/vaporwave-vscode/issues"
+    },
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "extensionKind": [
+        "ui"
+    ],
+    "keywords": [
+        "vaporwave",
+        "retro",
+        "aesthetic",
+        "neon",
+        "90s",
+        "glow",
+        "light",
+        "dark",
+        "pastel",
+        "synthwave",
+        "theme"
+    ],
+    "categories": [
+        "Themes"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "onCommand:vaporwave95.enableGlow",
+        "onCommand:vaporwave95.disableGlow"
+    ],
+    "main": "./src/extension.js",
+    "browser": "./src/browser.js",
+    "scripts": {
+        "check": "node scripts/check.js",
+        "test": "node scripts/test.js",
+        "build-light": "node scripts/build-light.js",
+        "make-icon": "node scripts/make-icon.js",
+        "install-local": "node install-local.js",
+        "uninstall-local": "node install-local.js --uninstall",
+        "vscode:uninstall": "node ./src/uninstall.js"
+    },
+    "contributes": {
+        "themes": [
+            {
+                "label": "Vaporwave '95",
+                "uiTheme": "vs-dark",
+                "path": "./themes/vaporwave-color-theme.json"
+            },
+            {
+                "label": "Vaporwave '95 Light",
+                "uiTheme": "vs",
+                "path": "./themes/vaporwave-light-color-theme.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "vaporwave95.enableGlow",
+                "title": "Vaporwave '95: Enable Neon Glow ネオン"
+            },
+            {
+                "command": "vaporwave95.disableGlow",
+                "title": "Vaporwave '95: Disable Neon Glow"
+            }
+        ],
+        "configuration": {
+            "title": "Vaporwave '95",
+            "properties": {
+                "vaporwave95.brightness": {
+                    "type": "number",
+                    "default": 0.45,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "scope": "application",
+                    "description": "Strength of the neon glow: 0 = off, 0.45 = default, 1.0 = maximum. When this changes, Vaporwave '95 offers to re-apply the glow; VS Code then needs a restart."
+                },
+                "vaporwave95.disableGlow": {
+                    "type": "boolean",
+                    "default": false,
+                    "scope": "application",
+                    "description": "Turn off the token glow but keep the neon UI styling. When this changes, Vaporwave '95 offers to re-apply the glow; VS Code then needs a restart."
+                }
+            }
+        }
+    }
+}
