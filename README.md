@@ -1,5 +1,9 @@
 # 🌴 ＶＡＰＯＲＷＡＶＥ '95 ── VS Code Theme ドリーム
 
+[![Visual Studio Marketplace version](https://vsmarketplacebadges.dev/version-short/AlexSell.vaporwave-vscode.svg)](https://marketplace.visualstudio.com/items?itemName=AlexSell.vaporwave-vscode)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/AlexSell.vaporwave-vscode.svg)](https://marketplace.visualstudio.com/items?itemName=AlexSell.vaporwave-vscode)
+[![CI](https://github.com/Alextricityy/vaporwave-vscode/actions/workflows/ci.yml/badge.svg)](https://github.com/Alextricityy/vaporwave-vscode/actions/workflows/ci.yml)
+
 > *It's always sunset in the virtual plaza...*
 
 A **Vaporwave-inspired** colour theme for Visual Studio Code, in dark and light, with an optional **neon glow**. Drift through your code in a dusky violet haze of pastel pink, aqua, mint, lilac and sunset peach.
