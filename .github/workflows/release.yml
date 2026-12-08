@@ -3,8 +3,10 @@ name: Release
 # Builds the extension from a release's tag and attaches it to the GitHub
 # release twice: vaporwave-vscode-<version>.vsix, and vaporwave-vscode.vsix so
 # releases/latest/download/vaporwave-vscode.vsix always points at the newest.
-# Runs when a release is published; run it by hand to attach the files to an
-# older release. It doesn't publish to the Marketplace or Open VSX.
+# Then it publishes the same file to Open VSX (Cursor, VSCodium, Windsurf), if
+# the repo has an OVSX_PAT secret; a version already there is skipped.
+# Runs when a release is published; run it by hand to do the same for an older
+# release. It doesn't publish to the VS Code Marketplace.
 
 on:
   release:
@@ -51,3 +53,10 @@ jobs:
             gh release upload "$TAG" "$VSIX" --repo "$GITHUB_REPOSITORY"
           fi
           gh release upload "$TAG" vaporwave-vscode.vsix --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Publish to Open VSX
+        env:
+          # An Open VSX access token for the AlexSell namespace (open-vsx.org > Settings > Access Tokens).
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "$OVSX_PAT" ]; then echo "No OVSX_PAT secret; not publishing to Open VSX"; exit 0; fi
+          npx --yes ovsx publish "$VSIX" --pat "$OVSX_PAT" --skip-duplicate
