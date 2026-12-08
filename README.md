@@ -2,6 +2,7 @@
 
 [![Visual Studio Marketplace version](https://vsmarketplacebadges.dev/version-short/AlexSell.vaporwave-vscode.svg)](https://marketplace.visualstudio.com/items?itemName=AlexSell.vaporwave-vscode)
 [![Installs](https://vsmarketplacebadges.dev/installs-short/AlexSell.vaporwave-vscode.svg)](https://marketplace.visualstudio.com/items?itemName=AlexSell.vaporwave-vscode)
+[![Open VSX version](https://img.shields.io/open-vsx/v/AlexSell/vaporwave-vscode?label=Open%20VSX)](https://open-vsx.org/extension/AlexSell/vaporwave-vscode)
 [![CI](https://github.com/Alextricityy/vaporwave-vscode/actions/workflows/ci.yml/badge.svg)](https://github.com/Alextricityy/vaporwave-vscode/actions/workflows/ci.yml)
 
 > *It's always sunset in the virtual plaza...*
@@ -25,7 +26,11 @@ While [SynthWave '84](https://github.com/robb0wen/synthwave-vscode) channels the
 
 The themes work everywhere VS Code does, including vscode.dev and remote windows.
 
-### From a `.vsix` (Cursor, VSCodium, Windsurf, or offline)
+### Cursor, VSCodium, Windsurf
+
+These install from [Open VSX](https://open-vsx.org/extension/AlexSell/vaporwave-vscode), where Vaporwave '95 is listed too. Search for **Vaporwave '95** in the Extensions view, or run `cursor --install-extension AlexSell.vaporwave-vscode` (`codium` or `windsurf` instead of `cursor`). Then choose the theme as in step 2 above.
+
+### From a `.vsix` (offline)
 
 Every [release](https://github.com/Alextricityy/vaporwave-vscode/releases/latest) has the extension as a `.vsix` file. One line downloads the newest and installs it. In PowerShell:
 
