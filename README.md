@@ -25,6 +25,24 @@ While [SynthWave '84](https://github.com/robb0wen/synthwave-vscode) channels the
 
 The themes work everywhere VS Code does, including vscode.dev and remote windows.
 
+### From a `.vsix` (Cursor, VSCodium, Windsurf, or offline)
+
+Every [release](https://github.com/Alextricityy/vaporwave-vscode/releases/latest) has the extension as a `.vsix` file. One line downloads the newest and installs it. In PowerShell:
+
+```powershell
+iwr https://github.com/Alextricityy/vaporwave-vscode/releases/latest/download/vaporwave-vscode.vsix -OutFile vaporwave-vscode.vsix; code --install-extension vaporwave-vscode.vsix
+```
+
+On macOS or Linux:
+
+```bash
+curl -fLO https://github.com/Alextricityy/vaporwave-vscode/releases/latest/download/vaporwave-vscode.vsix && code --install-extension vaporwave-vscode.vsix
+```
+
+In Cursor, VSCodium or Windsurf, use `cursor`, `codium` or `windsurf` instead of `code`. Or download the file yourself and pick it from the Extensions view: **⋯** → **Install from VSIX...**. Then choose the theme as in step 2 above.
+
+A `.vsix` install doesn't update itself: run the line again after a new release.
+
 ### ✨ Enable Neon Glow (optional, dark theme only)
 
 The glow adds a soft neon text-shadow to syntax tokens and some UI chrome. VS Code has no API for this, so, like SynthWave '84's Neon Dreams, the extension patches VS Code's own `workbench.html`. **Use at your own risk.**

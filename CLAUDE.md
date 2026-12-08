@@ -24,6 +24,7 @@ npx @vscode/vsce package  # build a .vsix (vsce is not a dependency)
 - To test in a real VS Code without touching the live one, download a portable build (`https://update.code.visualstudio.com/<version>/win32-x64-archive/stable`) and launch it with `--user-data-dir` and `--extensions-dir` pointing at scratch folders. `--remote-debugging-port` lets you inspect the workbench DOM over CDP.
 - `.vscodeignore` keeps dev files (scripts, tests, screenshots, CLAUDE.md) out of the `.vsix`; only `images/icon.png` from `images/` is shipped.
 - CI (`.github/workflows/ci.yml`) runs check, test and `vsce package` on Linux, Windows and macOS.
+- Releases (`.github/workflows/release.yml`): publishing a GitHub release for tag `v<version>` (it must match `package.json`) runs check and test on the tag, packages it, and attaches `vaporwave-vscode-<version>.vsix` and `vaporwave-vscode.vsix`. The unversioned copy keeps `releases/latest/download/vaporwave-vscode.vsix`, the README's one-line VSIX install, pointing at the newest. Run the workflow by hand with a tag to attach them to an older release. It doesn't publish to the Marketplace or Open VSX.
 
 ## Architecture
 

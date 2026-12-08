@@ -1,0 +1,53 @@
+name: Release
+
+# Builds the extension from a release's tag and attaches it to the GitHub
+# release twice: vaporwave-vscode-<version>.vsix, and vaporwave-vscode.vsix so
+# releases/latest/download/vaporwave-vscode.vsix always points at the newest.
+# Runs when a release is published; run it by hand to attach the files to an
+# older release. It doesn't publish to the Marketplace or Open VSX.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release's tag, e.g. v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  vsix:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run check
+      - run: npm test
+      - name: The tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$version" ]; then echo "::error::The tag is $TAG but package.json says $version"; exit 1; fi
+          echo "VSIX=vaporwave-vscode-$version.vsix" >> "$GITHUB_ENV"
+      - name: Package
+        run: |
+          npx --yes @vscode/vsce package --out "$VSIX"
+          cp "$VSIX" vaporwave-vscode.vsix
+      - name: Attach to the release
+        run: |
+          # A versioned file already on the release (uploaded by hand) stays as it is.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qxF "$VSIX"; then
+            echo "$VSIX is already on $TAG; leaving it"
+          else
+            gh release upload "$TAG" "$VSIX" --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release upload "$TAG" vaporwave-vscode.vsix --repo "$GITHUB_REPOSITORY" --clobber
