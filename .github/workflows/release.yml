@@ -7,6 +7,10 @@ name: Release
 # the repo has an OVSX_PAT secret; a version already there is skipped.
 # Runs when a release is published; run it by hand to do the same for an older
 # release. It doesn't publish to the VS Code Marketplace.
+#
+# vsce and ovsx are pinned to exact versions: this job can write release assets
+# and publish to Open VSX, so it shouldn't run whatever npm serves as latest.
+# Bump them on purpose. The write token is given only to the step that uploads.
 
 on:
   release:
@@ -25,11 +29,13 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
-      GH_TOKEN: ${{ github.token }}
+      VSCE: "@vscode/vsce@4.1.1"
+      OVSX: "ovsx@1.4.0"
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -42,9 +48,11 @@ jobs:
           echo "VSIX=vaporwave-vscode-$version.vsix" >> "$GITHUB_ENV"
       - name: Package
         run: |
-          npx --yes @vscode/vsce package --out "$VSIX"
+          npx --yes "$VSCE" package --out "$VSIX"
           cp "$VSIX" vaporwave-vscode.vsix
       - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # A versioned file already on the release (uploaded by hand) stays as it is.
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qxF "$VSIX"; then
@@ -59,4 +67,5 @@ jobs:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
           if [ -z "$OVSX_PAT" ]; then echo "No OVSX_PAT secret; not publishing to Open VSX"; exit 0; fi
-          npx --yes ovsx publish "$VSIX" --pat "$OVSX_PAT" --skip-duplicate
+          # ovsx reads OVSX_PAT from the environment, which keeps it off the command line.
+          npx --yes "$OVSX" publish "$VSIX" --skip-duplicate
