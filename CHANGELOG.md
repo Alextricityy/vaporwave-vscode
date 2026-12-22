@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Each GitHub release has the `.vsix` attached, and the README explains installing from it.
+- The README covers Cursor, VSCodium and Windsurf, which install from Open VSX.
+- README badges for the Marketplace version and CI.
+
 ## 1.0.0
 
 First Marketplace release.
