@@ -4,12 +4,13 @@ name: Release
 # release twice: vaporwave-vscode-<version>.vsix, and vaporwave-vscode.vsix so
 # releases/latest/download/vaporwave-vscode.vsix always points at the newest.
 # Then it publishes the same file to Open VSX (Cursor, VSCodium, Windsurf), if
-# the repo has an OVSX_PAT secret; a version already there is skipped.
+# the repo has an OVSX_PAT secret, and to the VS Code Marketplace, if it has a
+# VSCE_PAT secret; a version already there is skipped.
 # Runs when a release is published; run it by hand to do the same for an older
-# release. It doesn't publish to the VS Code Marketplace.
+# release.
 #
 # vsce and ovsx are pinned to exact versions: this job can write release assets
-# and publish to Open VSX, so it shouldn't run whatever npm serves as latest.
+# and publish the extension, so it shouldn't run whatever npm serves as latest.
 # Bump them on purpose. The write token is given only to the step that uploads.
 
 on:
@@ -69,3 +70,13 @@ jobs:
           if [ -z "$OVSX_PAT" ]; then echo "No OVSX_PAT secret; not publishing to Open VSX"; exit 0; fi
           # ovsx reads OVSX_PAT from the environment, which keeps it off the command line.
           npx --yes "$OVSX" publish "$VSIX" --skip-duplicate
+      - name: Publish to the VS Code Marketplace
+        # Still runs when Open VSX fails, so one store being down doesn't hold up the other.
+        if: ${{ !cancelled() && env.VSIX != '' }}
+        env:
+          # An Azure DevOps token for the publisher in package.json, with the Marketplace > Manage scope.
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then echo "No VSCE_PAT secret; not publishing to the Marketplace"; exit 0; fi
+          # vsce reads VSCE_PAT from the environment, which keeps it off the command line.
+          npx --yes "$VSCE" publish --packagePath "$VSIX" --skip-duplicate
